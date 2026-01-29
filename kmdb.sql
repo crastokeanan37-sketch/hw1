@@ -159,3 +159,52 @@
 -- Represented by agent
 -- ====================
 -- Christian Bale
+
+
+-- sqlite3 kmdb.sqlite3 < kmdb.sql
+
+DROP TABLE IF EXISTS studios;
+DROP TABLE IF EXISTS movies;
+DROP TABLE IF EXISTS movie_actors;
+DROP TABLE IF EXISTS movie_characters;
+
+CREATE TABLE studios (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, 
+    Studio_Name Text
+);
+
+CREATE TABLE movies (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, 
+    Studio_Name Text,
+    Movie_Name Text,
+    MPAA_Rating Text,
+    Release_Year Year, 
+    Movie_Rating Text
+);
+
+CREATE TABLE movie_actors (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, 
+    Actor_Name Text,
+    Movie_Name Text
+);
+
+CREATE TABLE movie_characters (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, 
+    Movie_Name Text,
+    Character_Name Text,
+    Actor_Name Text
+);
+
+Insert Into studios values (
+    1, "Warner Bros"
+);
+
+Insert Into movies values
+(1, "Warner Bros", "Batman Begins", "PG13", "2005", "a"),(2, "Warner Bros", "The Dark Knight", "PG13", "2008", "a"),(3, "Warner Bros", "The Dark Knight Rises", "PG13", "2012", "a")
+;
+
+Select * from movies;
+
+
+
+
